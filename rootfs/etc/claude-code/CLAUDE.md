@@ -25,7 +25,7 @@ No sudo, no apt. Put a missing tool in `~/.local/bin`, or add it to the image wi
 | Python | uv, uvx. No pip: use `uv run`, `uv tool install` or `uvx` |
 | Go | go, gopls, golangci-lint, gofumpt, govulncheck, oapi-codegen, dlv |
 | Node | nvm with Node 24 and 26, npm, npx |
-| PHP | mise with PHP 8.2, 8.3, 8.4 and 8.5, Composer, Xdebug, PCOV, Intelephense |
+| PHP | mise with PHP 8.2, 8.3, 8.4, 8.5 and 8.6, Composer, Xdebug, PCOV, Intelephense |
 | Kubernetes | kubectl, helm 4, kustomize, kubeconform, kubeseal, kubectx, kubens, k9s |
 | Talos | talosctl |
 | Lint | shellcheck, shfmt, actionlint, hadolint, yamllint, prettier, renovate, renovate-config-validator |
@@ -36,9 +36,9 @@ No sudo, no apt. Put a missing tool in `~/.local/bin`, or add it to the image wi
 - No Docker daemon. `docker build`, `docker run` and `act` fail.
 - Each Bash command starts in a fresh shell. Switch a runtime in the same command.
 - Node: 26 is the default. `nvm use 24 && npm test`, or `nvm exec 24 npm test`.
-- PHP: 8.5 is the default. `MISE_PHP_VERSION=8.3 composer test`, or `mise exec php@8.3 -- vendor/bin/phpunit`.
+- PHP: 8.6 is the default. `MISE_PHP_VERSION=8.3 composer test`, or `mise exec php@8.3 -- vendor/bin/phpunit`.
   A repo's `.tool-versions` or `mise.toml` selects its version. Run `mise trust` once for a `mise.toml`.
-- Only PHP 8.2 to 8.5 exist. `mise install php@<version>` fails, because the image has no PHP headers.
+- Only PHP 8.2 to 8.6 exist. `mise install php@<version>` fails, because the image has no PHP headers.
 - Xdebug and PCOV are not loaded. Load one per command: `php -d extension=pcov vendor/bin/phpunit --coverage-text`,
   or `XDEBUG_MODE=coverage php -d zend_extension=xdebug ...`.
 - `npm install -g`, `nvm install` and `mise install` write to folders all sessions share. A pod restart removes

@@ -49,6 +49,7 @@ probes="$(
     p php83 "phpv 8.3"
     p php84 "phpv 8.4"
     p php85 "phpv 8.5"
+    p php86 "phpv 8.6"
     p php-memory "phpini memory_limit"
     p php-display-errors "phpini display_errors"
     p php-unloaded "php -m | grep -ci -e xdebug -e pcov || true"
@@ -133,11 +134,12 @@ expect nvm "$(arg NVM_VERSION | sed 's/^v//')"
 expect nvm-ls "$(arg NODE24_VERSION)"
 expect mise "$(arg MISE_VERSION | sed 's/^v//') "
 expect php-path /opt/mise/shims/php
-expect php-default "PHP 8.5."
+expect php-default "PHP 8.6."
 expect php82 "8.2 xdebug pcov ext-ok"
 expect php83 "8.3 xdebug pcov ext-ok"
 expect php84 "8.4 xdebug pcov ext-ok"
 expect php85 "8.5 xdebug pcov ext-ok"
+expect php86 "8.6 xdebug pcov ext-ok"
 expect php-memory 1G
 expect php-display-errors 1
 expect php-unloaded 0

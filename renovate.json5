@@ -65,10 +65,10 @@
     {
       // Renovate's mise manager reads rootfs/etc/mise/config.toml. Its default PHP must be a minor the
       // image installs, so it moves only by hand, together with the PHP version list in the Dockerfile.
-      description: "the mise default PHP stays on 8.5",
+      description: "the mise default PHP stays on 8.6",
       matchManagers: ["mise"],
       matchDepNames: ["php"],
-      allowedVersions: "<8.6",
+      allowedVersions: "<8.7",
     },
   ],
 }

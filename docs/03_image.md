@@ -103,6 +103,11 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
 - **Plugins pinned, updated by Renovate.** Nothing updates on its own while the pod runs.
 - **The exporter in Go, not a script.** It follows the org's Go conventions and CI, and needs no interpreter at
   runtime.
+- **Every build download retries.** `/root/.curlrc` makes each curl in the build retry 4 times, 10 seconds
+  apart, on any error. On 2026-12-01 a GitHub release download returned HTTP 618 once and failed the arm64
+  build. The same URL worked seconds later. Plain `--retry` skips such codes, so the file adds
+  `--retry-all-errors`. Install scripts piped to bash read the file too. The final image keeps it, and only
+  root reads it.
 
 ## CI and release
 

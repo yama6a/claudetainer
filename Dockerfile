@@ -213,6 +213,9 @@ RUN mkdir -p "${NVM_DIR}" \
     && nvm cache clear \
     && chown -R agent:agent "${NVM_DIR}"
 
+# Every apt-get update from here on reads packages.sury.org and runs through retry.sh, so it comes before rootfs.
+COPY --chmod=0755 rootfs/usr/local/lib/claudetainer/retry.sh /usr/local/lib/claudetainer/retry.sh
+
 # packages.sury.org is the PHP repository of the Debian PHP maintainer. It keeps only the newest patch of each
 # version, so the packages stay unpinned and the apt-get upgrade step below updates them.
 # mise link makes each /usr/bin/phpX.Y the mise version X.Y, so MISE_PHP_VERSION and .tool-versions select it.
@@ -222,7 +225,7 @@ RUN curl -fsSL -o /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/
     && dpkg -i /tmp/debsuryorg-archive-keyring.deb \
     && echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(sed -n "s/^VERSION_CODENAME=//p" /etc/os-release) main" \
       > /etc/apt/sources.list.d/php.list \
-    && apt-get update \
+    && /usr/local/lib/claudetainer/retry.sh apt-get update \
     && set -- \
     && for v in 8.2 8.3 8.4 8.5 8.6; do \
       for e in cli bcmath bz2 curl dba gd gmp intl mbstring mysql pgsql readline soap sqlite3 xml zip xdebug pcov; do \
@@ -288,7 +291,8 @@ ARG PLAYWRIGHT_MCP_VERSION
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 RUN npm install --prefix /opt/playwright-mcp --no-audit --no-fund "@playwright/mcp@${PLAYWRIGHT_MCP_VERSION}" \
     && ln -s /opt/playwright-mcp/node_modules/.bin/playwright-mcp /usr/local/bin/playwright-mcp \
-    && node /opt/playwright-mcp/node_modules/playwright/cli.js install --with-deps chromium \
+    && /usr/local/lib/claudetainer/retry.sh node /opt/playwright-mcp/node_modules/playwright/cli.js install-deps chromium \
+    && node /opt/playwright-mcp/node_modules/playwright/cli.js install chromium \
     && chmod -R a+rX /opt/playwright-mcp /opt/ms-playwright \
     && rm -rf /var/lib/apt/lists/* /root/.npm
 
@@ -335,7 +339,7 @@ RUN chmod 0755 /usr/local/bin/claudetainer-start /usr/local/bin/claudetainer-log
 # The release build sets OS_UPDATES_RUN to its run ID. The new value skips the layer cache for this step
 # only, so every image gets current Ubuntu and PHP updates while the tool installs above stay cached.
 ARG OS_UPDATES_RUN
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+RUN /usr/local/lib/claudetainer/retry.sh apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Empty values override the base image's, which pointed at the removed shared files. The start script
 # unsets them entirely before Claude starts.

@@ -82,6 +82,10 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
 - **PHP unpinned.** packages.sury.org keeps only the newest patch of each version, so a pinned patch fails the
   build once a newer one lands. The apt-get upgrade step at the end of the Dockerfile installs the newest patch
   on every release.
+- **apt-get update retries once sury is a source.** packages.sury.org has no by-hash index files, and its CDN
+  caches `Packages.gz` for up to an hour. Right after a publish, apt can get an old `Packages.gz` that does not
+  match the new `Release`, and fails with "File has unexpected size". On 2026-11-29 this broke a release build
+  22 minutes after a publish. `retry.sh` runs each later apt-get update up to 4 times, 5 minutes apart.
 - **No extra PHP versions in sessions.** Sessions have no apt, and the image has no PHP headers to compile with.
   A version beyond 8.2 to 8.6 needs a change to the image.
 - **An empty php.ini.** The Debian php.ini for the CLI is a production config. It hides deprecations and errors,

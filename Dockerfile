@@ -89,6 +89,8 @@ ARG TARGETARCH
 # hadolint ignore=DL3002
 USER 0
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+# GitHub release downloads fail now and then with an unknown HTTP code such as 618. Plain --retry skips those.
+RUN printf '%s\n' 'retry = 4' 'retry-delay = 10' 'retry-all-errors' > /root/.curlrc
 ENV DEBIAN_FRONTEND=noninteractive
 
 # The sandbox template is built for one agent per container. Every session here shares one pod, so drop

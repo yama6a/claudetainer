@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Frees /workspace: folders of archived or deleted sessions with their Claude Code temp folders, stale folders
-# that belong to no session, and the cache. The chart's sweep CronJob calls it through kubectl exec once a day.
+# that belong to no session, and the cache. It also frees ~/.claude of the temp folders of finished background jobs.
+# The chart's sweep CronJob calls it through kubectl exec once a day.
 # The sweep-cache CronJob calls `sweep.sh cache` every hour, which does only the cache part.
 set -euo pipefail
 shopt -s nullglob
@@ -90,6 +91,23 @@ prune_tmp() {
   done
 }
 
+# A background job keeps CLAUDE_JOB_DIR/tmp on the small ~/.claude volume, and Claude Code never deletes the job.
+# state.json stays, because the loop below maps session folders to sessions with it.
+prune_job_tmp() {
+  local job cwd
+  for job in "$CONFIG"/jobs/*/; do
+    [ -d "$job/tmp" ] || continue
+    cwd="$(jq -r '.cwd // empty' "$job/state.json" 2> /dev/null || true)"
+    if [ -z "$cwd" ] || [ ! -d "$cwd" ]; then
+      remove "$job/tmp"
+      log "job ${job#"$CONFIG"/jobs/}tmp: session folder gone, removed"
+    elif [ -z "$(find "$job/tmp" -mtime -"$STALE_DAYS" -print -quit)" ]; then
+      remove "$job/tmp"
+      log "job ${job#"$CONFIG"/jobs/}tmp: unchanged for $STALE_DAYS days, removed"
+    fi
+  done
+}
+
 load_token || log "no valid access token, keeping every session folder"
 
 # A scheduled session's folder name holds no session ID. Claude Code's job record links the folder to it.
@@ -135,5 +153,6 @@ done
 shopt -s dotglob
 for sub in "$SESSIONS"/home/*; do remove_if_stale "$sub"; done
 prune_tmp
+prune_job_tmp
 
 prune_cache

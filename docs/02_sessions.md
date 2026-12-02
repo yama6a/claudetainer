@@ -15,6 +15,7 @@ in [runbooks/02_sessions.md](runbooks/02_sessions.md).
 | `<session folder>/.home/` | that session's HOME: GOPATH, `~/.local`, its kubeconfig | with its folder |
 | `/workspace/.cache/` | Go module and build caches, npm, uv, Composer and mise caches, `XDG_CACHE_HOME`, shared | the sweep, whole, above the cache limit |
 | `/workspace/.tmp/` | Claude Code's temp folder, `CLAUDE_CODE_TMPDIR`: scratchpads and background-command output, one folder per working directory | the sweep, with its session folder. Any other folder per session, 30 days after its newest file changed |
+| `~/.claude/jobs/<id>/tmp/` | a background session's temp folder, `CLAUDE_JOB_DIR/tmp`, on the small `~/.claude` volume | the sweep, once the job's session folder is gone, or 30 days after its newest file changed. `state.json` next to it stays |
 | `/run/user/1000/` | `XDG_RUNTIME_DIR`: the sockets for messages between sessions | the next pod restart |
 | `/opt/nvm/` | Node 24 and 26, and whatever `npm install -g` adds | the next pod restart |
 | `/opt/mise/` | the links to PHP 8.3 to 8.6, and whatever `mise install` adds | the next pod restart |

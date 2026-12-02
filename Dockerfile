@@ -2,9 +2,9 @@
 
 # Global scope. Redeclare each ARG bare above the RUN that uses it, so a bump rebuilds from there down.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VERSION=2.1.333
+ARG CLAUDE_VERSION=2.1.334
 # renovate: datasource=git-refs depName=https://github.com/anthropics/claude-plugins-official branch=main
-ARG CLAUDE_PLUGINS_REF=d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938
+ARG CLAUDE_PLUGINS_REF=9555ab2ea7f859f614e6302923fc9a4b559c3f99
 # renovate: datasource=npm depName=@playwright/mcp
 ARG PLAYWRIGHT_MCP_VERSION=0.0.86
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
@@ -50,7 +50,7 @@ ARG PGCLI_VERSION=4.7.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.11.16
+ARG MISE_VERSION=v2026.12.0
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.3
 # renovate: datasource=npm depName=intelephense
@@ -58,7 +58,7 @@ ARG INTELEPHENSE_VERSION=1.18.5
 # renovate: datasource=github-releases depName=koalaman/shellcheck
 ARG SHELLCHECK_VERSION=v0.11.0
 # renovate: datasource=github-releases depName=mvdan/sh
-ARG SHFMT_VERSION=v3.14.1
+ARG SHFMT_VERSION=v3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
 ARG ACTIONLINT_VERSION=v1.7.12
 # renovate: datasource=github-releases depName=hadolint/hadolint
@@ -66,7 +66,7 @@ ARG HADOLINT_VERSION=v2.15.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.6.4
+ARG RENOVATE_VERSION=45.11.2
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.1
 # renovate: datasource=github-releases depName=go-delve/delve

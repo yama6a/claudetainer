@@ -29,7 +29,7 @@ Every version is an `ARG` at the top of the `Dockerfile`, with a `# renovate:` l
 | Talos | talosctl |
 | Go | Go, gopls, golangci-lint, gofumpt, govulncheck, oapi-codegen, delve |
 | Node | nvm with Node 24 and 26, 26 the default |
-| PHP | PHP 8.2 to 8.6 from packages.sury.org, linked into mise, 8.6 the default. Composer, Xdebug and PCOV, Intelephense |
+| PHP | PHP 8.3 to 8.6 from packages.sury.org, linked into mise, 8.6 the default. Composer, Xdebug and PCOV, Intelephense |
 | Build | build-essential, pkg-config, python3, perl |
 | Lint | shellcheck, shfmt, actionlint, hadolint, yamllint, prettier, Renovate |
 | Databases | psql 18 from PGDG, pgcli, sqlite3 |
@@ -76,7 +76,7 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
 - **nvm with 24 and 26.** Your repos pin Node 24 in `.nvmrc`, and CI runs that. 26 is the default for everything
   else.
 - **PHP from packages.sury.org, linked into mise.** packages.sury.org is the apt repository of the Debian PHP
-  maintainer. It has PHP 8.2 to 8.6 for Ubuntu 26.04 on amd64 and arm64, with pdo_pgsql, pdo_sqlite, Xdebug and
+  maintainer. It has PHP 8.3 to 8.6 for Ubuntu 26.04 on amd64 and arm64, with pdo_pgsql, pdo_sqlite, Xdebug and
   PCOV. Its older Launchpad PPA has no 26.04 builds. `mise link` registers each `/usr/bin/phpX.Y` as the mise
   version X.Y, so `MISE_PHP_VERSION` and `.tool-versions` select it. Nothing compiles during the build.
 - **PHP unpinned.** packages.sury.org keeps only the newest patch of each version, so a pinned patch fails the
@@ -87,7 +87,7 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
   match the new `Release`, and fails with "File has unexpected size". On 2026-11-29 this broke a release build
   22 minutes after a publish. `retry.sh` runs each later apt-get update up to 4 times, 5 minutes apart.
 - **No extra PHP versions in sessions.** Sessions have no apt, and the image has no PHP headers to compile with.
-  A version beyond 8.2 to 8.6 needs a change to the image.
+  A version beyond 8.3 to 8.6 needs a change to the image.
 - **An empty php.ini.** The Debian php.ini for the CLI is a production config. It hides deprecations and errors,
   and leaves `$_ENV` empty. With an empty file, PHP runs on its built-in defaults, which show both.
 - **PHP `memory_limit` at 1G.** One PHP process can no longer fill the pod's memory on its own. Sessions raise it

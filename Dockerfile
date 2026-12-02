@@ -227,13 +227,13 @@ RUN curl -fsSL -o /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/
       > /etc/apt/sources.list.d/php.list \
     && /usr/local/lib/claudetainer/retry.sh apt-get update \
     && set -- \
-    && for v in 8.2 8.3 8.4 8.5 8.6; do \
+    && for v in 8.3 8.4 8.5 8.6; do \
       for e in cli bcmath bz2 curl dba gd gmp intl mbstring mysql pgsql readline soap sqlite3 xml zip xdebug pcov; do \
         set -- "$@" "php$v-$e"; \
       done; \
     done \
     && apt-get install -y --no-install-recommends "$@" \
-    && for v in 8.2 8.3 8.4 8.5 8.6; do \
+    && for v in 8.3 8.4 8.5 8.6; do \
       truncate -s 0 "/etc/php/$v/cli/php.ini" \
       && mkdir -p "/opt/php/$v/bin" \
       && ln -s "/usr/bin/php$v" "/opt/php/$v/bin/php" \

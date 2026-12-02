@@ -262,3 +262,6 @@ CVE-2026-97054  # Go standard library, remove once this binary is built with Go 
 # Intelephense 1.18.5 bundles these npm dependencies, and the newest Intelephense still carries them
 CVE-2026-102990  # basic-ftp 5.3.1
 CVE-2026-48712  # protobufjs 8.3.0
+
+# npm bundled with Node 24.23.0 and 26.14.0, and renovate 45.11.2, depend on tar 7. Only tar 8.0.0 fixes it, and the newest npm 12.2.3 and renovate 45.11.2 still pin tar 7
+CVE-2026-140252  # tar 7.5.22 in npm, tar 7.5.23 in renovate. Remove once both depend on tar 8.0.0 or later

@@ -263,9 +263,11 @@ CVE-2026-97054  # Go standard library, remove once this binary is built with Go 
 CVE-2026-102990  # basic-ftp 5.3.1
 CVE-2026-48712  # protobufjs 8.3.0
 
-# npm bundled with Node 24.23.0 and 26.14.0 carries tar 7.5.22. renovate 45.11.2 pins tar 7.5.23
-# Only tar 8.0.0 or later fixes these, and the newest npm 12.2.3 and renovate 45.11.2 still depend on tar 7
+# npm bundled with Node 24.23.0 and 26.14.0 carries tar 7.5.22. renovate 45.12.1 pins tar 7.5.23
+# Only tar 8.0.0 or later fixes these, and the newest npm 12.2.3 and renovate 45.12.1 still depend on tar 7
 # Remove the group once both depend on tar 8.0.2 or later
+CVE-2026-140230
+CVE-2026-140231
 CVE-2026-140234
 CVE-2026-140235
 CVE-2026-140236

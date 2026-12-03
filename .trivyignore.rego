@@ -1,5 +1,12 @@
 # New tar advisories that only tar 8 fixes arrive often, and npm and renovate still depend on tar 7.
-# Remove this file once npm and renovate both depend on tar 8.0.2 or later. See docs/03_image.md.
+# See docs/03_image.md.
+#
+# Remove this file when both of these hold:
+# - The npm of every Node version in the Dockerfile bundles tar 8.0.2 or later.
+#   Check: npm view npm@<version> dependencies.tar, for the npm that each Node release ships.
+# - The pinned RENOVATE_VERSION depends on tar 8.0.2 or later.
+#   Check: npm view renovate@<RENOVATE_VERSION> dependencies.tar
+# Trivy does not warn when this policy stops matching, so nothing reminds you.
 package trivy
 
 import rego.v1

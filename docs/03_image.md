@@ -133,3 +133,6 @@ Required checks: `go / go`, `shell`, `yaml`, `build-amd64`, `build-arm64`.
 `.trivyignore` at the repo root lists the findings that a Dockerfile change cannot fix. They sit in prebuilt Go
 tools that upstream built with an older Go, in the docker CLI plugins of the base image, and in Intelephense's npm
 dependencies. A new finding still fails the scan. When a tool bump clears a finding, delete its line.
+`.trivyignore.rego` drops every finding in tar 7 inside the npm that Node bundles and inside renovate. GitHub
+publishes new tar advisories that only tar 8 fixes, often several a day, so a list of ids failed the scan again
+after each one. Delete the file once npm and renovate both depend on tar 8.0.2 or later.

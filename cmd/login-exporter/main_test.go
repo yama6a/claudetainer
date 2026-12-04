@@ -20,12 +20,12 @@ func TestReadLogin_Files(t *testing.T) {
 	}{
 		{
 			name:    "valid login",
-			content: ptr(`{"claudeAiOauth":{"expiresAt":1790000000123,"refreshTokenExpiresAt":1792000000999}}`),
+			content: new(`{"claudeAiOauth":{"expiresAt":1790000000123,"refreshTokenExpiresAt":1792000000999}}`),
 			want:    login{present: true, refreshExpiry: 1792000000, accessExpiry: 1790000000},
 		},
 		{name: "missing file", content: nil, want: login{}},
-		{name: "broken json", content: ptr(`{"claudeAiOauth":`), want: login{}},
-		{name: "api key login without oauth", content: ptr(`{}`), want: login{}},
+		{name: "broken json", content: new(`{"claudeAiOauth":`), want: login{}},
+		{name: "api key login without oauth", content: new(`{}`), want: login{}},
 	}
 
 	for _, tt := range tests {
@@ -52,5 +52,3 @@ func TestWriteMetrics_Values(t *testing.T) {
 	require.Contains(t, out.String(), "\nclaudetainer_login_refresh_token_expiry_timestamp_seconds 1792000000\n")
 	require.Contains(t, out.String(), "\nclaudetainer_login_access_token_expiry_timestamp_seconds 1790000000\n")
 }
-
-func ptr(s string) *string { return &s }

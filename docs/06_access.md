@@ -7,7 +7,7 @@ What a session can reach, with which credential, and the risks accepted with it.
 
 | Credential | Secret | Grants |
 |---|---|---|
-| Fine-grained GitHub PAT on yama6a | `claudetainer-github` | on the repos you pick, the GitOps repo included: Contents, Pull requests and Workflows read/write, Actions and Metadata read |
+| Fine-grained GitHub PAT on yama6a | `claudetainer-github` | on all repos of the owner, so a new repo needs no token change: Contents, Pull requests and Workflows read/write, Actions and Metadata read |
 | SSH signing key | `claudetainer-signing-key` | signs commits as you. Registered on GitHub as a signing key only |
 | Claude login | `claudetainer-claude-login` | the Max subscription, see [04_login.md](04_login.md) |
 | ServiceAccount `claudetainer` | none, projected token | cluster-admin |

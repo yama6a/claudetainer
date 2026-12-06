@@ -7,7 +7,7 @@ the GitOps repo. Each step leaves a SealedSecret to commit.
 
 1. Create a fine-grained token at GitHub, Settings, Developer settings, Fine-grained tokens:
    - Resource owner: `yama6a`.
-   - Repository access: the repos sessions may work on, the GitOps repo included.
+   - Repository access: All repositories. A repo created later is then covered without a token change.
    - Permissions: Contents, Pull requests and Workflows read and write. Actions and Metadata read.
 2. Save it to a file and seal it:
 

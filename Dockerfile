@@ -10,9 +10,9 @@ ARG PLAYWRIGHT_MCP_VERSION=0.0.86
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.3
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.2
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=github-releases depName=derailed/k9s
-ARG K9S_VERSION=v0.51.0
+ARG K9S_VERSION=v0.60.0
 # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
 ARG KUSTOMIZE_VERSION=v5.8.3
 # renovate: datasource=github-releases depName=ahmetb/kubectx
@@ -50,7 +50,7 @@ ARG PGCLI_VERSION=4.7.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.3
+ARG MISE_VERSION=v2026.12.4
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.3
 # renovate: datasource=npm depName=intelephense
@@ -66,7 +66,7 @@ ARG HADOLINT_VERSION=v2.15.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.16.1
+ARG RENOVATE_VERSION=45.17.1
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.2
 # renovate: datasource=github-releases depName=go-delve/delve

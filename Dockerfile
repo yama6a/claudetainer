@@ -2,11 +2,11 @@
 
 # Global scope. Redeclare each ARG bare above the RUN that uses it, so a bump rebuilds from there down.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VERSION=2.1.337
+ARG CLAUDE_VERSION=2.1.341
 # renovate: datasource=git-refs depName=https://github.com/anthropics/claude-plugins-official branch=main
-ARG CLAUDE_PLUGINS_REF=4e594c24ccc40b701c7e2966896132f353cb8503
+ARG CLAUDE_PLUGINS_REF=2129cb698e2d84db817eeb381d24d0c770a4d7fd
 # renovate: datasource=npm depName=@playwright/mcp
-ARG PLAYWRIGHT_MCP_VERSION=0.0.86
+ARG PLAYWRIGHT_MCP_VERSION=0.0.87
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.4
 # renovate: datasource=github-releases depName=helm/helm
@@ -36,7 +36,7 @@ ARG OAPI_CODEGEN_VERSION=v2.9.0
 # renovate: datasource=go depName=mvdan.cc/gofumpt
 ARG GOFUMPT_VERSION=v0.12.0
 # renovate: datasource=go depName=golang.org/x/vuln
-ARG GOVULNCHECK_VERSION=v1.10.0
+ARG GOVULNCHECK_VERSION=v1.11.0
 # renovate: datasource=github-releases depName=nvm-sh/nvm
 ARG NVM_VERSION=v0.41.0
 # renovate: datasource=github-tags depName=nodejs/node
@@ -66,7 +66,7 @@ ARG HADOLINT_VERSION=v2.16.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.25.3
+ARG RENOVATE_VERSION=45.28.5
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.2
 # renovate: datasource=github-releases depName=go-delve/delve
